@@ -10,6 +10,20 @@ A user can uses as many as devices they want. The thing is, **RORI** can choose 
 ## Name-service
 Each **RORI** embeds its own name-service. Doc is [here](https://tuleap.ring.cx/plugins/mediawiki/wiki/ring/index.php?title=Name_server_protocol). It's used to perform the translation between a nickname and a *ring_id*.
 
+## Interaction
+An interaction is a message sent to **RORI** with its metadatas (`type`, `author`, etc).
+
+## Module
+A module is designed to prepare actions to do for the endpoints and to modify **RORI** state.
+A module has the following attributes:
+
++ priority (0 = top priority, then 1, 2...)
++ enabled (boolean)
++ a type (`text`, `music`, etc.)
++ a condition (for `text` module, the condition is a regex to match to activate the module)
++ a path to the script to launch
++ meta datas (like a description, image, dependencies)
+
 # Note: Differences with GNU/Ring
 
 ## User

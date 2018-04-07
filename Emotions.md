@@ -16,7 +16,7 @@ And will be under the form of an integer between 0 and 100.
 These six emotions can be combinated in any modules to form a full spectrum of emotions:
 https://en.wikipedia.org/wiki/Contrasting_and_categorization_of_emotions#Parrott's_emotions_by_groups
 
-## Combinations
+## Examples
 
 ![](http://a54.idata.over-blog.com/0/41/63/86/making3.jpg)  
 Source: *Scott Mc Cloud, Making Comics*

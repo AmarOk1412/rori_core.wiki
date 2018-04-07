@@ -18,7 +18,7 @@ https://en.wikipedia.org/wiki/Contrasting_and_categorization_of_emotions#Parrott
 
 ## Combinations
 
-![](http://a54.idata.over-blog.com/0/41/63/86/making3.jpg)
+![](http://a54.idata.over-blog.com/0/41/63/86/making3.jpg)  
 Source: *Scott Mc Cloud, Making Comics*
 
 ## Implementation details

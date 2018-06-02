@@ -23,6 +23,16 @@ For **RORI** modules. Support following entries:
 + `/set_types <type1 type2 ...>` for setting supported datatypes
 + `/link <id|username>` for adding a new device to a user
 
+The result is a `rori/message` json like:
+```json
+{
+     "registered": false,
+     "username": "{}"
+}
+```
+
+And with a `err` value if an error occurs.
+
 ## `plain/text`
 
 Contains some text to parse or to show generally

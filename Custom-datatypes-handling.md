@@ -33,7 +33,7 @@ The result is a `rori/message` json like:
 
 And with a `err` value if an error occurs.
 
-## `plain/text`
+## `text/plain`
 
 Contains some text to parse or to show generally
 

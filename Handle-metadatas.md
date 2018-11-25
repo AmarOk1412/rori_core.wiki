@@ -50,3 +50,47 @@ payloads.insert("ch", &*utext.channel);
 
 # The metadatas processors
 
+Now that we have metadatas in Interactions, we should be able to use it in a module.
+
+This is why the Python lib has a `mdprocessor.py` file. This file is here to craft the answer's metadatas from the interaction from the outside. This is for example the basic definition:
+
+```py
+from rori import Interaction
+
+class MDProcessor:
+    def __init__(self, interaction):
+        self.metadatas = interaction.metadatas
+
+    def process(self):
+        '''Craft metadatas to answer to a message'''
+        return {}
+
+
+class DirectReplyMDProcessor(MDProcessor):
+    def __init__(self, interaction):
+        super().__init__(interaction)
+
+    def process(self):
+        metadatas = {}
+        if 'th' in self.metadatas:
+            metadatas.update(rt=self.metadatas['th'])
+        if 'ch' in self.metadatas:
+            metadatas.update(ch=self.metadatas['ch'])
+        return metadatas
+```
+
+`DirectReplyMDProcessor` is the most basic `MDProcessor`. It's used to generate a message replying to a thread in a channel.
+
+Now that we have a processor, let's use it in a module:
+
+```py
+import random
+from rori import DirectReplyMDProcessor, Module
+
+class Module(Module):
+    def process(self, interaction):
+        '''Dummy module'''
+        rmd = DirectReplyMDProcessor(interaction).process()
+        self.rori.send_for_best_client("text/plain", interaction.author_ring_id, "dummy", rmd)
+        self.stop_processing = True
+```

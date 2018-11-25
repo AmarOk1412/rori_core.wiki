@@ -1,3 +1,5 @@
+**NOTE: This feature depends on https://gerrit-ring.savoirfairelinux.com/c/ring-daemon/+/10482 and https://github.com/savoirfairelinux/opendht/pull/347**
+
 A body and a datatype in a message is generally not enough. For example, if you need to keep informations about an ID, or a channel. The current client using that feature is the [Discord one](https://github.com/AmarOk1412/rori_discord_bot).
 
 So, this is the current structure of an interaction:

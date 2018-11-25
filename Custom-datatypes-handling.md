@@ -3,7 +3,7 @@ When a client communicate to **RORI**, the interaction related to this communica
 This attribute allow clients to behaves differently when handling the interaction's body. For example, imagine an IRC bot which uses **RORI** and defines a `/register xxx` command. Because `/register` is already used by **RORI** to register users, we can't do that, unless we used datatypes. Indeed, the bot can:
 
 1. Use `rori/command` datatype for registering a **RORI** user.
-2. Use `plain/text` to trigger the module answering to the `/register` for the bot.
+2. Use `text/plain` to trigger the module answering to the `/register` for the bot.
 
 # Implementation
 

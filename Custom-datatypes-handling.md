@@ -14,6 +14,7 @@ This feature is already available in the `ring-daemon`. Indeed, a datatype and t
 ## `rori/command`
 
 For **RORI** modules. Support following entries:
++ `/bridgify` Turn a device into a bridge
 + `/register <username>` for registering a user
 + `/unregister` for unregistering a user
 + `/add_device <device_name> [id]` for giving a name to a device

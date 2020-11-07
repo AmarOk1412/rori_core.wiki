@@ -161,7 +161,29 @@ The metadatas you POST is a subset of the metadatas used.
 
 ## Success
 
-On success the task will be added to the scheduler, and you will get:
+On success the task will be returned, and you will get:
+```python
+{
+    'id': i32,
+}
+```
+
+## Error
+
+On error you will neither get a 404 or:
+```python
+{
+    'error': 'description',
+}
+```
+
+# Get a module id `POST /module/:name:`
+
+To retrieve a module's id by its name.
+
+## Success
+
+On success the module will be returned and you will get:
 ```python
 {
     'id': i32,

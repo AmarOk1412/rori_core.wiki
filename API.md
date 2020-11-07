@@ -59,3 +59,120 @@ Example
     "error":"address not registered"
 }
 ```
+
+# Adding a task `POST /task/add`
+
+## Content
+
+You must post a JSON like:
+```python
+{
+    'id': str(task_id if task_id else 0),
+    'module': str(module_id),
+    'parameter': str(json.dumps(parameter)),
+    'seconds': str(seconds),
+    'minutes': str(minutes),
+    'hours': str(hours),
+    'days': days,
+    'at': at,
+    'repeat': str(repeat),
+}
+```
+
+## Success
+
+On success the task will be added to the scheduler, and you will get:
+```python
+{
+    'id': i32,
+}
+```
+
+## Error
+
+On error you will neither get a 404 or:
+```python
+{
+    'error': 'description',
+}
+```
+
+# Updating a task `POST /task/update`
+
+## Content
+
+You must post a JSON like:
+```python
+{
+    'id': str(task_id if task_id else 0),
+    'module': str(module_id),
+    'parameter': str(json.dumps(parameter)),
+    'seconds': str(seconds),
+    'minutes': str(minutes),
+    'hours': str(hours),
+    'days': days,
+    'at': at,
+    'repeat': str(repeat),
+}
+```
+
+## Success
+
+On success the task will be updated in the scheduler, and you will get:
+```python
+{
+    'id': i32,
+}
+```
+
+## Error
+
+On error you will neither get a 404 or:
+```python
+{
+    'error': 'description',
+}
+```
+
+# Removing a task `DELETE /task/:id_task:`
+
+## Success
+
+On success the task will be removed of the scheduler, and you will get:
+```python
+{
+    'id': i32,
+}
+```
+
+## Error
+
+On error you will neither get a 404 or:
+```python
+{
+    'error': 'description',
+}
+```
+
+# Searching a task `POST /task/search/:module_id:`
+
+This is used to search a scheduled task that exec a specific modules with metadatas.
+The metadatas you POST is a subset of the metadatas used.
+
+## Success
+
+On success the task will be added to the scheduler, and you will get:
+```python
+{
+    'id': i32,
+}
+```
+
+## Error
+
+On error you will neither get a 404 or:
+```python
+{
+    'error': 'description',
+}
+```

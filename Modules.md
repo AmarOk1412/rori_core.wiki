@@ -124,6 +124,33 @@ class Module(Module):
 
 So, if someone wants to implement a module, they just have to create a `process` method and if they want to stop the processing at the next priority, set `self.stop_processing` to `True`
 
+## Schedule something
+
+A module is also able to add and remove a task in the scheduler. It can be useful for getting the news at 4pm every day, set up an alarm, etc. So, the python module can import the Scheduler, example:
+
+```python
+from rori import Scheduler
+
+# ...
+# Schedule every 5 minutes a job to parse feed for the current username
+success = Scheduler().add_or_update('parse_feed', interaction.device_author["ring_id"], interaction.get_author(), interaction.metadatas, minutes=5, repeat=True)
+```
+
+To add a task:
+```python
+def add_or_update(self, module, ring_id, username, metadatas, seconds=0, minutes=0, hours=0, days='', at='', repeat=False):
+    return task_id
+```
+
+To rm a task:
+
+```python
+def rm(self, module, author, metadatas):
+    return True if success else False
+```
+
+For a full example, you can check `rori_modules/command/feed/add/module.py`
+
 ## rsc.json
 
 `self.sentences` is a json object which contains some sentences translated in different languages. For now, the choice of the language is a flag in the `RORI` class, but we should handle this in a better way in the future. This is for example the current `rsc.json` of the `hello_world` module:
